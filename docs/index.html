@@ -137,9 +137,50 @@ section { padding-block: clamp(70px, 10vw, 130px); position: relative; }
 .hero .tagline { margin-top: 22px; font-size: 17px; color: var(--text); max-width: 640px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 .hero .fine { margin-top: 18px; }
-.orbit {
-  position: absolute; right: max(-160px, calc(50% - 760px)); top: 40px; width: 560px; height: 560px; z-index: -1; opacity: 0.55;
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 70px); }
+.hat-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; justify-self: end; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hat-stage.dragging { cursor: grabbing; }
+.hat-stage::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(226,186,128,0.16), rgba(129,140,248,0.07) 45%, transparent 70%); filter: blur(12px); pointer-events: none; }
+.hat-stage canvas { position: relative; display: block; width: 100%; height: 100%; }
+.hat-label { position: absolute; z-index: 2; }
+.hat-label:hover, .hat-label:focus-within, .hat-label.open { z-index: 6; }
+.hat-label.pos-top { left: 50%; top: 1%; transform: translateX(-50%); }
+.hat-label.pos-ul { left: 0; top: 15%; }
+.hat-label.pos-ur { right: 0; top: 15%; }
+.hat-label.pos-ll { left: 0; bottom: 12%; }
+.hat-label.pos-lr { right: 0; bottom: 12%; }
+.hat-pill {
+  display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 9px; border-radius: 12px;
+  background: rgba(10,15,28,0.8); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  border: 1px solid var(--line-2); border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
+.hat-pill i { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; flex: none; border: 1px solid var(--c); background: rgba(255,255,255,0.03); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.hat-pill i::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.hat-pill b { display: block; font-size: 12.5px; font-weight: 650; line-height: 1.25; }
+.hat-pill small { display: block; font-size: 11px; color: var(--muted); line-height: 1.25; }
+.hat-label:hover .hat-pill, .hat-label.open .hat-pill, .hat-pill:focus-visible { border-color: var(--c); box-shadow: 0 0 18px rgba(0,0,0,0.2), 0 0 16px color-mix(in srgb, var(--c) 35%, transparent); outline: none; }
+.hat-card {
+  display: none; position: absolute; z-index: 5; width: 250px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(14,21,38,0.97); border: 1px solid var(--line-2); box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+  font-size: 13px; line-height: 1.5; color: var(--muted); cursor: auto;
+}
+.hat-card::before { content: ""; position: absolute; left: 0; right: 0; height: 12px; }
+.hat-card .k { color: var(--c); }
+.hat-card p { margin: 8px 0 0; color: var(--text); }
+.hat-card ul { margin: 10px 0 0; padding-left: 16px; display: grid; gap: 4px; }
+.hat-card .card-foot { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+.hat-label:hover .hat-card, .hat-label:focus-within .hat-card, .hat-label.open .hat-card { display: block; }
+.pos-top .hat-card { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.pos-ul .hat-card { top: calc(100% + 8px); left: 0; }
+.pos-ur .hat-card { top: calc(100% + 8px); right: 0; }
+.pos-top .hat-card::before, .pos-ul .hat-card::before, .pos-ur .hat-card::before { top: -12px; }
+.pos-ll .hat-card { bottom: calc(100% + 8px); left: 0; }
+.pos-lr .hat-card { bottom: calc(100% + 8px); right: 0; }
+.pos-ll .hat-card::before, .pos-lr .hat-card::before { bottom: -12px; }
+.hat-caption { position: absolute; left: 0; right: 0; bottom: 1%; text-align: center; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); pointer-events: none; }
 .ticker {
   margin-top: 70px; display: flex; flex-wrap: wrap; gap: 10px 26px;
   font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
@@ -214,29 +255,10 @@ section { padding-block: clamp(70px, 10vw, 130px); position: relative; }
 .ring { font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
 .ring b { color: var(--text); }
 
-/* glass box diagram */
-.diagram-box { border: 1px solid var(--line-2); border-radius: 18px; background: rgba(14,21,38,0.8); overflow: hidden; }
-.diagram-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.diagram-head .dots { display: flex; gap: 6px; align-items: center; }
-.diagram-head .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); display: block; }
-.diagram-scroll { overflow-x: auto; }
-.diagram-scroll svg { display: block; min-width: 560px; width: 100%; height: auto; }
-.diagram-foot { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); }
-.node-label { font: 600 13px Inter, system-ui, sans-serif; fill: var(--text); }
-.node-sub { font: 500 10.5px Inter, system-ui, sans-serif; fill: var(--muted); }
-.edge { stroke: rgba(103,232,249,0.35); stroke-width: 1.4; fill: none; }
-.edge.warn { stroke: rgba(245,110,90,0.7); stroke-dasharray: 5 5; }
-.edge.gold { stroke: rgba(245,198,107,0.65); }
-
 /* testimonials */
 .quote-card { display: flex; flex-direction: column; gap: 14px; }
 .quote-card .who { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
 .quote-card .note { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; color: var(--faint); font-style: italic; }
-
-/* explore */
-.entry { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; transition: border-color .2s ease, transform .2s ease; }
-.entry:hover { border-color: rgba(103,232,249,0.45); transform: translateY(-3px); }
-.entry .arrow { margin-top: 24px; color: var(--accent); font-weight: 600; font-size: 14px; }
 
 /* statement */
 .statement { text-align: center; }
@@ -300,7 +322,8 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
   .split, .os-top, .g2, .g3 { grid-template-columns: 1fr; }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot > div:first-child { grid-column: 1 / -1; }
-  .orbit { opacity: 0.25; right: -260px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hat-stage { order: -1; max-width: 340px; justify-self: center; margin-bottom: -10px; }
 }
 @media (max-width: 560px) {
   .g4, .g5 { grid-template-columns: 1fr; }
@@ -310,6 +333,12 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
   .frag li span:last-child { text-align: left; }
   .frag li:nth-child(n) { transform: none; }
   .brand .name small { letter-spacing: .14em; }
+  .hat-pill { gap: 6px; padding: 5px 9px 5px 6px; border-radius: 10px; }
+  .hat-pill i { width: 16px; height: 16px; border-radius: 5px; }
+  .hat-pill i::before { width: 5px; height: 5px; }
+  .hat-pill b { font-size: 11px; }
+  .hat-pill small { display: none; }
+  .hat-card { width: 210px; font-size: 12.5px; }
 }
 </style>
 </head>
@@ -349,35 +378,84 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
 
 <!-- HERO -->
 <section class="hero">
-  <svg class="orbit" viewBox="0 0 560 560" aria-hidden="true">
-    <circle cx="280" cy="280" r="270" fill="none" stroke="rgba(148,170,220,.14)"/>
-    <circle cx="280" cy="280" r="200" fill="none" stroke="rgba(148,170,220,.12)" stroke-dasharray="3 7"/>
-    <circle cx="280" cy="280" r="130" fill="none" stroke="rgba(103,232,249,.18)"/>
-    <circle cx="280" cy="280" r="46" fill="#c2683f" opacity=".85"/>
-    <circle cx="550" cy="280" r="9" fill="#67e8f9"/>
-    <circle cx="139" cy="139" r="7" fill="#818cf8"/>
-    <circle cx="410" cy="410" r="11" fill="#f5c66b"/>
-    <circle cx="200" cy="470" r="5" fill="#94a3bf"/>
-  </svg>
   <div class="wrap">
+    <div class="hero-grid">
+    <div class="hero-copy">
     <span class="eyebrow">Strukturovaná inteligence pro restituce a hospodu</span>
     <h1>
       <span>Roztříštěné cihly.</span>
       <span class="grad">Sjednocené dědictví.</span>
       <span>Neobhajitelná rozhodnutí.</span>
     </h1>
-    <p class="lead">Deterministický systém pro komplexní dědickou práci napříč Sluneční soustavou: restituční, hospodskou, kolotočovou a bazénovou.</p>
+    <p class="lead">Deterministický systém pro komplexní dědickou práci napříč Sluneční soustavou: restituční, hospodskou a meziplanetární.</p>
     <p class="tagline">Každá cihla propojena. Každá koruna dohledatelná.<br>Každé rozhodnutí podložené slivovicí.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#pristup">Požádat o přístup k dědictví</a>
       <a class="btn btn-ghost" href="#system">Prozkoumat platformu</a>
     </div>
-    <p class="fine">Přístup udělujeme pouze ověřeným dědicům. Otcovství ověřuje JUDr. Ulrich, zpravidla v nejméně vhodnou chvíli.</p>
+    <p class="fine">Přístup udělujeme pouze ověřeným dědicům. Ostatní prosíme, ať ze sebe nedělají křupany.</p>
+    </div>
+    <div class="hat-stage" id="hatStage">
+      <canvas id="hat" aria-label="Rotující 3D model rádiovky složený ze světelných bodů. Táhnutím ji otočíte." role="img"></canvas>
+
+      <div class="hat-label pos-top" data-pos="top" style="--c:#f5c66b">
+        <button type="button" class="hat-pill" aria-expanded="false"><i></i><span><b>Anténa</b><small>1 signál</small></span></button>
+        <div class="hat-card" role="tooltip">
+          <span class="k">Anténa · příjem</span>
+          <p>Přímá linka do Argentiny. Zachytí dědictví dřív, než o něm ví JUDr. Ulrich.</p>
+          <ul><li>Dosah: Olšany – Buenos Aires.</li><li>Rušení: teta, Vlasta, Karel Gott.</li><li>Naladěno na frekvenci 10 milionů dolarů.</li></ul>
+          <div class="card-foot">Otevřete a sledujte signál až za oceán.</div>
+        </div>
+      </div>
+
+      <div class="hat-label pos-ul" data-pos="ul" style="--c:#a78bfa">
+        <button type="button" class="hat-pill" aria-expanded="false"><i></i><span><b>Strany</b><small>7 kamarádů</small></span></button>
+        <div class="hat-card" role="tooltip">
+          <span class="k">Strany</span>
+          <p>Každý aktér dědictví s rolí, vlivem a útratou na svůj účet.</p>
+          <ul><li>Lojza, Francek, Jura, Arnošt, hajný.</li><li>Nejvyšší útrata: noční podnik.</li><li>Po ztrátě dědictví zbývá jen děda Košťál.</li></ul>
+          <div class="card-foot">Otevřete a zjistěte, kdo platí další rundu.</div>
+        </div>
+      </div>
+
+      <div class="hat-label pos-ur" data-pos="ur" style="--c:#60a5fa">
+        <button type="button" class="hat-pill" aria-expanded="false"><i></i><span><b>Závazky</b><small>0 splněno</small></span></button>
+        <div class="hat-card" role="tooltip">
+          <span class="k">Závazky</span>
+          <p>Každý závazek strukturovaný podle zdroje, vymahatelnosti a toho, jestli na něj Bohuš zapomněl.</p>
+          <ul><li>Zaplatit rundu: splněno, opakovaně.</li><li>Zavolat tetě: v řešení.</li><li>Vysvětlit to Vlastě: radši ne.</li></ul>
+          <div class="card-foot">Otevřete a sledujte závazek od slibu po kocovinu.</div>
+        </div>
+      </div>
+
+      <div class="hat-label pos-ll" data-pos="ll" style="--c:#fb7185">
+        <button type="button" class="hat-pill" aria-expanded="false"><i></i><span><b>Rizika</b><small>1 otec</small></span></button>
+        <div class="hat-card" role="tooltip">
+          <span class="k">Rizika</span>
+          <p>Každá expozice posouzená podle teorie otcovství, procesního postavení a síly důkazů.</p>
+          <ul><li>Pravděpodobnost, že otec je otec: nízká.</li><li>Irenka už balí kufry.</li><li>Dva roky po revoluci a Němci sa tady proháňajů.</li></ul>
+          <div class="card-foot">Otevřete dřív, než to udělá JUDr. Ulrich.</div>
+        </div>
+      </div>
+
+      <div class="hat-label pos-lr" data-pos="lr" style="--c:#34d399">
+        <button type="button" class="hat-pill" aria-expanded="false"><i></i><span><b>Chronologie</b><small>120 minut</small></span></button>
+        <div class="hat-card" role="tooltip">
+          <span class="k">Chronologie</span>
+          <p>Časová osa samotného díla, seřazená podle právního významu, důkazního zdroje a promile.</p>
+          <ul><li>1. 12. 1992: premiéra.</li><li>Tamtéž: kritika z nejvyšších míst, „společensky nebezpečný“.</li><li>O 22 let později: pokračování. To nepočítáme.</li></ul>
+          <div class="card-foot">Otevřete a přetočte to celé znovu.</div>
+        </div>
+      </div>
+
+      <span class="hat-caption" id="hatCaption">Rádiovková inteligence · táhněte</span>
+    </div>
+    </div>
     <div class="ticker" aria-label="Pobočky">
       <span><b>Olšany</b> · centrála</span>
       <span><b>Brno</b> · nemovitosti</span>
       <span><b>Dolní Kounice</b> · cihelna</span>
-      <span><b>Argentina</b> · biologický otec</span>
+      <span><b>Slavia</b> · předzahrádka</span>
       <span><b>Mars</b> · připravujeme</span>
     </div>
   </div>
@@ -389,17 +467,17 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     <div class="reveal">
       <span class="eyebrow">Problém</span>
       <h2 style="margin-top:16px">Roztříštěnost vytváří kocovinu.</h2>
-      <p class="lead" style="margin-top:20px">Složité dědictví nikdy neleží na jednom místě. Cihelna je v Kounicích, domy v Brně, koza na zahradě a biologický otec v Argentině. Kamarádi jsou v hospodě a teta zase honí prase. Při každém předání se ztrácí kontext, a obvykle i peněženka.</p>
+      <p class="lead" style="margin-top:20px">Složité dědictví nikdy neleží na jednom místě. Cihelna je v Kounicích, domy v Brně, koza na zahradě a kůň bůhvíkde („Hatátitlá!“). Kamarádi jsou v hospodě a Vlasta na příjmu. Při každém předání se ztrácí kontext, a obvykle i peněženka.</p>
       <p class="muted" style="margin-top:16px">Když se dědictví roztříští, instituce tráví víc času rekonstrukcí včerejšího večera než jednáním.</p>
-      <p style="margin-top:16px">Bohuš Interplanetary drží záležitost pohromadě a zachovává vztahy mezi listinou, chronologií, stranami, kozami, panáky, závazky a bazénem.</p>
+      <p style="margin-top:16px">Bohuš Interplanetary drží záležitost pohromadě a zachovává vztahy mezi listinou, chronologií, stranami, panáky a závazky.</p>
     </div>
     <ul class="frag reveal" aria-label="Kde všude dědictví leží">
-      <li><span>Cihelna</span><span>Dolní Kounice · zájem Japonců</span></li>
+      <li><span>Cihelna</span><span>Dolní Kounice</span></li>
       <li><span>Domy v centru Brna</span><span>hajzl na chodbě</span></li>
-      <li><span>Hotel</span><span>místo opravy chalupy</span></li>
-      <li><span>Bazén</span><span>místo opravy chalupy, podruhé</span></li>
+      <li><span>Hotel</span><span>pianista v ceně</span></li>
+      <li><span>Kůň</span><span>sviňa arabská · nehladit</span></li>
       <li><span>Koza Lízinka</span><span>na věčnú památku</span></li>
-      <li><span>Otec</span><span>stav: nejasný</span></li>
+      <li><span>Tužka</span><span>pohřešována</span></li>
     </ul>
   </div>
 </section>
@@ -410,7 +488,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     <div class="section-head reveal">
       <span class="eyebrow">Celé dědictví</span>
       <h2>Od Olšan po Argentinu.<br>Bez ztráty dědictví.</h2>
-      <p class="lead">Bohuš Interplanetary udržuje strukturovaný model celé záležitosti, od původní restituční listiny přes chronologii, strany, kozy, panáky a analýzu až po finální bazén.</p>
+      <p class="lead">Bohuš Interplanetary udržuje strukturovaný model celé záležitosti, od původní restituční listiny přes chronologii, strany, panáky a analýzu až po finální účet.</p>
     </div>
     <div class="journey reveal">
       <div class="step"><span class="k">01 · Listina</span><h3>Příjezd JUDr. Ulricha</h3><p>Restituce, hotel, domy, cihelna.</p></div>
@@ -418,7 +496,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
       <div class="step"><span class="k">03 · Investice</span><h3>Bazén</h3><p>Chalupa počká. Bazén ne.</p></div>
       <div class="step"><span class="k">04 · Infrastruktura</span><h3>Kolotoč</h3><p>Pro děti, výhradně pro děti.</p></div>
       <div class="step"><span class="k">05 · Audit</span><h3>Test otcovství</h3><p>Výsledek: nepříznivý.</p></div>
-      <div class="step"><span class="k">06 · Výstup</span><h3>Argentina</h3><p>10 milionů dolarů. Kúpíme všecky.</p></div>
+      <div class="step"><span class="k">06 · Výstup</span><h3>Argentina</h3><p>10 milionů dolarů. Zpátky na 01.</p></div>
     </div>
   </div>
 </section>
@@ -436,14 +514,14 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
         <div class="icon" aria-hidden="true">⚖️</div>
         <span class="k">Právní optika <span class="badge">Ověřeno</span></span>
         <h3 style="margin-top:8px">Tentýž záznam, čtený pro dědické řízení.</h3>
-        <p style="margin-top:10px">Kdo komu co dluží, co je ve sporu, co listina podporuje a čí syn kdo vlastně je.</p>
+        <p style="margin-top:10px">Kdo komu co dluží, co je ve sporu, co listina podporuje a proč na ní chybí razítko.</p>
         <p class="who">Vede: JUDr. Ulrich</p>
       </article>
       <article class="card lens reveal">
         <div class="icon" aria-hidden="true">🥞</div>
         <span class="k">Dohledová optika</span>
         <h3 style="margin-top:8px">Tentýž záznam, čtený pro odpovědnost.</h3>
-        <p style="margin-top:10px">Kdo rozhodl o bazénu, z jaké pravomoci a proč je střecha pořád děravá. Každý závěr podložený lívanci.</p>
+        <p style="margin-top:10px">Kdo pustil prase, z jaké pravomoci a proč zase uteklo. („Ať si zasportuje.“) Každý závěr podložený lívanci.</p>
         <p class="who">Vede: teta</p>
       </article>
       <article class="card lens reveal">
@@ -457,11 +535,11 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
         <div class="icon" aria-hidden="true">🪽</div>
         <span class="k">Vyšetřovací optika</span>
         <h3 style="margin-top:8px">Tentýž záznam, čtený pro to, co se stalo.</h3>
-        <p style="margin-top:10px">Každé tvrzení svázané se zdrojem, každá sekvence událostí v pořadí, každý biologický otec dohledatelný až do Argentiny.</p>
-        <p class="who">Vede: dr. Strážný (u bazénu, v noci)</p>
+        <p style="margin-top:10px">Každé tvrzení svázané se zdrojem, každá sekvence událostí v pořadí, každý panák dohledatelný až k pultu.</p>
+        <p class="who">Vede: dr. Strážný (když zrovna nedělá anděla)</p>
       </article>
     </div>
-    <p class="fine reveal" style="margin-top:22px">Před každým rozhodnutím, podáním nebo nákupem kolotoče je vyžadována lidská kontrola. Právní optika je ověřená v praxi. Ostatní čtou tentýž model; neduplikují ho, jen o něm vyprávějí v hospodě.</p>
+    <p class="fine reveal" style="margin-top:22px">Před každým rozhodnutím, podáním nebo nákupem hotelu je vyžadována lidská kontrola. Právní optika je ověřená v praxi. Ostatní čtou tentýž model; neduplikují ho, jen o něm vyprávějí v hospodě.</p>
   </div>
 </section>
 
@@ -489,22 +567,22 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
         <div class="card">
           <span class="k gold">Teta</span>
           <h3 style="margin-top:8px">Udržuje propojený model chalupy</h3>
-          <p style="margin-top:10px">Listiny, strany, chronologie, závazky, důkazy, prasata a výstupy, držené jako jedna struktura místo rozházení po stodole.</p>
+          <p style="margin-top:10px">Listiny, strany, chronologie, závazky, důkazy a výstupy, držené jako jedna struktura místo rozházení po stodole.</p>
         </div>
       </div>
 
       <div class="os-core">
         <span class="k gold">Jádro</span>
         <h3 style="margin-top:6px">Architektura dědické inteligence</h3>
-        <p>Bohuš OS mění složité restituční listiny v propojený model dědictví, který spojuje chronologii, strany, závazky, kozy a výstupy do jedné dohledatelné struktury.</p>
+        <p>Bohuš OS mění složité restituční listiny v propojený model dědictví, který spojuje chronologii, strany, závazky a výstupy do jedné dohledatelné struktury.</p>
       </div>
 
       <div class="grid g5">
         <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">LÍZINKA</h3><p style="margin-top:8px">Čte, indexuje a organizuje celý dvůr. Sežere i to, co indexovat neměla.</p></div>
         <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">KOŠŤÁL</h3><p style="margin-top:8px">Propojuje strany, události, drby a závazky. Doručí všechno, nejdřív to ale přečte.</p></div>
-        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">ULRICH</h3><p style="margin-top:8px">Odhaluje riziko, konflikt, důkazní mezery a nepodložené otcovství.</p></div>
-        <div class="card module"><span class="k brick">Modul</span><h3 style="margin-top:6px">CIHELNA</h3><p style="margin-top:8px">Produkuje přezkoumatelné cihly ukotvené v podkladové hlíně. Japoncům se neprodává.</p></div>
-        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">STRÁŽNÝ</h3><p style="margin-top:8px">Kontroluje tvrzení, citace a slovník před podpisem. „Bohumile, kurva se neříká!“</p></div>
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">ULRICH</h3><p style="margin-top:8px">Odhaluje riziko, konflikt a důkazní mezery. Vždy v tu nejméně vhodnou chvíli.</p></div>
+        <div class="card module"><span class="k brick">Modul</span><h3 style="margin-top:6px">CIHELNA</h3><p style="margin-top:8px">Produkuje přezkoumatelné cihly ukotvené v podkladové hlíně. Kouřit smí jen komín.</p></div>
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">STRÁŽNÝ</h3><p style="margin-top:8px">Kontroluje tvrzení, citace a slovník před podpisem. Vulgarismy vrací k přepracování.</p></div>
       </div>
 
       <div class="rings" aria-label="Úrovně přístupu">
@@ -512,48 +590,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
         <span class="ring"><b>Prstenec 1</b> · pivo</span>
         <span class="ring"><b>Prstenec 2</b> · slivovice</span>
         <span class="ring"><b>Prstenec 3</b> · noční podnik</span>
-        <span class="ring"><b>Prstenec 4</b> · kolotoč o půlnoci</span>
+        <span class="ring"><b>Prstenec 4</b> · panák s Karlem Gottem</span>
       </div>
       <p class="fine" style="margin-top:14px">Schopnosti se uvolňují podle prstenců, ne všechny najednou. Co organizace smí, určuje počet panáků, a jeho navýšení je záměrný, přezkoumaný akt.</p>
     </div>
-  </div>
-</section>
-
-<!-- GLASS BOX -->
-<section class="divider">
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">Od listiny k řízenému pochopení</span>
-      <h2 style="margin-top:16px">Žádná černá skříňka.<br><span class="grad">Dva sifony.</span></h2>
-      <p class="lead" style="margin-top:20px">Jeden propojený model, postavený z jediné restituční listiny. Průhledný jako sifon, který si Bohuš objednal v nočním podniku, a nic k tomu.</p>
-      <p class="fine" style="margin-top:18px">Předvedeno na vzorovém dědictví. Přístup se uděluje po jednotlivých kozách, po přezkoumání.</p>
-    </div>
-    <figure class="diagram-box reveal" style="margin:0">
-      <div class="diagram-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Syntetický vzorový spis · 250 stran restituce</span></div>
-      <div class="diagram-scroll">
-        <svg viewBox="0 0 600 380" role="img" aria-label="Diagram: Bohuš uprostřed, napojený na cihelnu, domy v Brně, hotel, bazén, kozu Lízinku a tetu; přerušená červená čára k otci, zlatá čára do Argentiny.">
-          <path class="edge" d="M300 190 L120 80"/>
-          <path class="edge" d="M300 190 L300 50"/>
-          <path class="edge" d="M300 190 L480 80"/>
-          <path class="edge" d="M300 190 L110 300"/>
-          <path class="edge" d="M300 190 L300 330"/>
-          <path class="edge warn" d="M300 190 L500 220"/>
-          <path class="edge gold" d="M300 190 C 420 300, 480 320, 520 335"/>
-          <path class="edge" d="M120 80 L300 50"/>
-          <path class="edge" d="M110 300 L300 330"/>
-
-          <g><circle cx="300" cy="190" r="40" fill="rgba(245,198,107,.12)" stroke="#f5c66b"/><text class="node-label" x="300" y="188" text-anchor="middle">Bohuš</text><text class="node-sub" x="300" y="204" text-anchor="middle">dědic (?)</text></g>
-          <g><circle cx="120" cy="80" r="26" fill="rgba(194,104,63,.18)" stroke="#c2683f"/><text class="node-label" x="120" y="124" text-anchor="middle">Cihelna</text><text class="node-sub" x="120" y="138" text-anchor="middle">Dolní Kounice</text></g>
-          <g><circle cx="300" cy="50" r="22" fill="rgba(103,232,249,.1)" stroke="#67e8f9"/><text class="node-label" x="345" y="46">Domy v Brně</text><text class="node-sub" x="345" y="60">hajzl na chodbě</text></g>
-          <g><circle cx="480" cy="80" r="22" fill="rgba(103,232,249,.1)" stroke="#67e8f9"/><text class="node-label" x="480" y="122" text-anchor="middle">Hotel</text></g>
-          <g><circle cx="110" cy="300" r="22" fill="rgba(129,140,248,.14)" stroke="#818cf8"/><text class="node-label" x="110" y="342" text-anchor="middle">Bazén</text><text class="node-sub" x="110" y="356" text-anchor="middle">místo střechy</text></g>
-          <g><circle cx="300" cy="330" r="20" fill="rgba(129,140,248,.14)" stroke="#818cf8"/><text class="node-label" x="300" y="370" text-anchor="middle">Lízinka</text></g>
-          <g><circle cx="500" cy="220" r="18" fill="rgba(245,110,90,.12)" stroke="#f56e5a"/><text class="node-label" x="500" y="196" text-anchor="middle">„Otec“</text><text class="node-sub" x="526" y="226">nesedí</text></g>
-          <g><circle cx="520" cy="335" r="16" fill="rgba(245,198,107,.16)" stroke="#f5c66b"/><text class="node-label" x="520" y="370" text-anchor="middle">Argentina</text><text class="node-sub" x="545" y="340">10 mil. USD</text></g>
-        </svg>
-      </div>
-      <figcaption class="diagram-foot">Před podáním nebo vypitím vyžadována lidská kontrola.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -576,10 +616,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
       </article>
       <article class="card quote-card reveal">
         <span class="k">Odborné pozorování</span>
-        <h3>„Od Olšan po Argentinu.“</h3>
+        <h3>Od první rundy po poslední.</h3>
         <span class="who">Listonoš · jméno zadrženo, ale všichni ví</span>
-        <p>Systém byl popsán jako integrovaná cesta dědictvím od A do Z, takže uživatel nemusí skládat celý obraz z oddělených hospod, nočních podniků a kolotočů.</p>
-        <p>Nejde jen o automatizaci. Systém drží dědictví pohromadě jako propojený celek, včetně vztahů mezi listinou, chronologií, stranami, kozami a výslednou opicí.</p>
+        <p>Systém byl popsán jako integrovaná cesta dědictvím od A do Z, takže uživatel nemusí skládat celý obraz z oddělených hospod, nočních podniků a ranních kocovin.</p>
+        <p>Nejde jen o automatizaci. Systém drží dědictví pohromadě jako propojený celek, včetně vztahů mezi listinou, chronologií, stranami a výslednou opicí.</p>
         <p class="note">„Kdybych byl tak mladý, jak su svobodný, tož to su puberťák“ je vlastní výrok hodnotitele. Popis toho, co systém udržuje, je náš. Jméno zadrženo.</p>
       </article>
     </div>
@@ -587,7 +627,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
 </section>
 
 <!-- NOT IN THEORY -->
-<section class="divider">
+<section class="divider" id="zaklady">
   <div class="wrap split">
     <div class="reveal">
       <span class="eyebrow">Od praxe k plánu</span>
@@ -600,30 +640,13 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
   </div>
 </section>
 
-<!-- EXPLORE -->
-<section class="divider" id="zaklady">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Prozkoumat platformu</span>
-      <h2>Čtyři vstupní body.</h2>
-      <p class="lead">Systém, práce, stopa a základy. Pátý vstupní bod je hospoda, ale ten je nonstop.</p>
-    </div>
-    <div class="grid g4">
-      <a class="card entry reveal" href="#system"><div><span class="k">01</span><h3 style="margin-top:10px">Systém</h3><p style="margin-top:10px">Strukturované řešení přímo z dědické listiny.</p></div><span class="arrow">Prozkoumat →</span></a>
-      <a class="card entry reveal" href="#prace"><div><span class="k">02</span><h3 style="margin-top:10px">Práce</h3><p style="margin-top:10px">Citovaná, obhajitelná, vylovená z bazénu.</p></div><span class="arrow">Prozkoumat →</span></a>
-      <a class="card entry reveal" href="#stopa"><div><span class="k">03</span><h3 style="margin-top:10px">Stopa</h3><p style="margin-top:10px">Obnovitelná energie z kolotoče. Odpovědnost až na dno sklenice.</p></div><span class="arrow">Prozkoumat →</span></a>
-      <a class="card entry reveal" href="#zaklady"><div><span class="k">04</span><h3 style="margin-top:10px">Základy</h3><p style="margin-top:10px">Rodová linie nejistá od roku 1992. Viz JUDr. Ulrich.</p></div><span class="arrow">Prozkoumat →</span></a>
-    </div>
-  </div>
-</section>
-
 <!-- STATEMENT -->
 <section class="divider statement">
   <div class="wrap reveal">
     <span class="eyebrow">Princip</span>
     <h2 style="margin-top:20px">Propojení je infrastruktura pro rychlejší, <span class="grad">veselejší vesmír.</span></h2>
     <p class="lead">Bohuš Interplanetary stojí na opačném principu než roztříštěnost: na propojení. Struktura dědictví je pevná a prohlédnutelná, každé volání modelu prochází jedinou řízenou bránou (hospodskými dveřmi) a celý proces lze provozovat i s vypnutou asistencí modelu, tedy na střízlivo. Teoreticky.</p>
-    <p class="muted">Udržte si celý obraz. Zmenšete mezery. Kupte si všecky.</p>
+    <p class="muted">Udržte si celý obraz. Zmenšete mezery. Napijte sa, nebo vás vyměníme.</p>
   </div>
 </section>
 
@@ -633,7 +656,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     <div class="card form-card reveal">
       <span class="eyebrow">Přístup</span>
       <h2 style="margin-top:14px">Požádat o přístup k dědictví</h2>
-      <p class="muted" style="margin-top:14px">Přístup udělujeme pouze ověřeným dědicům. Žádosti posuzuje JUDr. Ulrich osobně, obvykle o půlnoci u kolotoče. Formulář nikam nic neodesílá, jen vyhodnotí vaši šanci.</p>
+      <p class="muted" style="margin-top:14px">Přístup udělujeme pouze ověřeným dědicům. Žádosti posuzuje JUDr. Ulrich osobně, v obleku a s kufříkem. Formulář nikam nic neodesílá, jen vyhodnotí vaši šanci.</p>
       <form id="accessForm" novalidate>
         <label>Jméno a příjmení
           <input name="jmeno" autocomplete="off" placeholder="Bohumil Stejskal" required>
@@ -647,7 +670,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
             <option value="domy">Domy v centru Brna</option>
             <option value="hotel">Hotel</option>
             <option value="koza">Koza</option>
-            <option value="argentina">Neznámý strýc v Argentině</option>
+            <option value="noviny">Předplatné novin (doručuje Košťál)</option>
           </select>
         </label>
         <label>Plánovaná první investice
@@ -744,6 +767,281 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     els.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Spinning point-cloud hat (tumbles around both the vertical and horizontal axis)
+  (function () {
+    var stage = document.getElementById('hatStage');
+    var canvas = document.getElementById('hat');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var seed = 1992;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    // Geometry: a "rádiovka" — a soft round beret puffed out over a narrow headband,
+    // with the little "antenna" stalk sticking up from the middle.
+    var R = 1.0,          // beret radius
+        RB = 0.6,         // headband radius
+        EDGE = 0.12,      // height of the rounded outer edge
+        YOFF = -0.26;
+    // Each point carries a surface normal, so surfaces facing away from the
+    // viewer can be dimmed; without that the see-through cloud reads ambiguously
+    // (top vs. inside of the hat).
+    var BT = 0.4, BB = 0.1;   // dome height above / below the edge
+    var P = []; // [x, y, z, colorIndex, nx, ny, nz]
+    function add(x, y, z, c, nx, ny, nz) {
+      var l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      P.push([x, y + YOFF, z, c, nx / l, ny / l, nz / l]);
+    }
+    function droop(x) { return -0.05 * x; }  // berets sag a little to one side
+    function topY(r, x) { return EDGE + BT * Math.sqrt(Math.max(0, 1 - (r / R) * (r / R))) + droop(x); }
+    function botY(r, x) { return EDGE - BB * Math.sqrt(Math.max(0, 1 - (r / R) * (r / R))) + droop(x); }
+    var i, th, r, x, z, y;
+    for (i = 0; i < 1600; i++) { // puffy top (half-ellipsoid normals)
+      th = rnd() * Math.PI * 2; r = Math.sqrt(rnd()) * R;
+      x = r * Math.cos(th); z = r * Math.sin(th); y = topY(r, x);
+      add(x, y, z, r > 0.93 * R ? 3 : 0, x / (R * R), (y - EDGE - droop(x)) / (BT * BT) + 0.02, z / (R * R));
+    }
+    for (i = 0; i < 800; i++) { // underside, between the headband and the edge
+      th = rnd() * Math.PI * 2; r = Math.sqrt(RB * RB + (R * R - RB * RB) * rnd());
+      x = r * Math.cos(th); z = r * Math.sin(th); y = botY(r, x);
+      add(x, y, z, 1, x / (R * R), (y - EDGE - droop(x)) / (BB * BB) - 0.02, z / (R * R));
+    }
+    for (i = 0; i < 320; i++) { // rounded outer seam
+      th = rnd() * Math.PI * 2; r = R * (0.985 + rnd() * 0.015);
+      x = r * Math.cos(th); z = r * Math.sin(th);
+      add(x, EDGE + droop(x) + (rnd() - 0.5) * 0.03, z, 3, x, 0, z);
+    }
+    for (i = 0; i < 480; i++) { // leather headband
+      th = rnd() * Math.PI * 2;
+      x = RB * Math.cos(th); z = RB * 0.94 * Math.sin(th);
+      add(x, botY(RB, x) - rnd() * 0.1, z, 2, x, -0.3, z);
+    }
+    var STALK_BASE = topY(0, 0) - 0.01, STALK_H = 0.16;
+    for (i = 0; i < 220; i++) { // the "antenna"
+      var s = rnd(), a = rnd() * Math.PI * 2, rr = 0.028 * (1 - 0.3 * s);
+      add(rr * Math.cos(a) + 0.02 * s * s, STALK_BASE + s * STALK_H, rr * Math.sin(a), 4, Math.cos(a), 0.3, Math.sin(a));
+    }
+    for (i = 0; i < 40; i++) { // little blunt tip
+      var a2 = rnd() * Math.PI * 2;
+      add(0.02 + 0.03 * Math.cos(a2) * rnd(), STALK_BASE + STALK_H, 0.03 * Math.sin(a2) * rnd(), 4, 0, 1, 0);
+    }
+
+    // A sparse "neural" mesh between some of the points
+    var nodes = [], edges = [];
+    for (i = 0; i < P.length; i += 13) nodes.push(i);
+    for (var a = 0; a < nodes.length; a++) {
+      var cnt = 0;
+      for (var b = a + 1; b < nodes.length && cnt < 3; b++) {
+        var p = P[nodes[a]], q = P[nodes[b]];
+        var dx = p[0] - q[0], dy = p[1] - q[1], dz = p[2] - q[2];
+        if (dx * dx + dy * dy + dz * dz < 0.26 * 0.26) { edges.push(nodes[a], nodes[b]); cnt++; }
+      }
+    }
+
+    var caption = document.getElementById('hatCaption');
+    if (caption) caption.textContent = 'Rádiovková inteligence · ' + P.length.toLocaleString('cs-CZ') + ' bodů';
+
+    // Glow sprites, one per colour
+    // tan top, darker tan underside, leather band, pale seam, golden antenna
+    var COLORS = [[226, 186, 128], [176, 132, 86], [184, 112, 66], [248, 228, 190], [255, 214, 140]];
+    var sprites = COLORS.map(function (c) {
+      var s = document.createElement('canvas'); s.width = s.height = 32;
+      var g = s.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, 'rgba(' + c + ',1)'); gr.addColorStop(0.35, 'rgba(' + c + ',0.55)'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return s;
+    });
+
+    var dpr = 1, W = 0, H = 0;
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      H = canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      measure();
+      if (reduce) draw();
+    }
+
+    var TILT = -0.52;                   // resting tilt, top toward the viewer (~30°), rad
+                                        // (negative = top of the hat faces the camera)
+    var ay = 0.6, ax = TILT;            // current angles
+    var SPIN_Y = 0.42;                  // idle spin around the vertical axis, rad/s
+    var vy = SPIN_Y, vx = 0;            // current velocity (only a drag adds vx)
+    var lastTouch = -1e9;
+    var PX = new Float32Array(P.length), PY = new Float32Array(P.length), facing = new Float32Array(P.length);
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+      var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      var S = Math.min(W, H) * 0.37, D = 3.2, ps = S / 160;
+      var depth = new Float32Array(P.length);
+      for (var k = 0; k < P.length; k++) {
+        var p = P[k];
+        var x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+        var y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
+        var f = D / (D + z2);
+        PX[k] = W / 2 + x1 * S * f; PY[k] = H / 2 - y2 * S * f;
+        depth[k] = Math.min(1, Math.max(0, (1 - z2) / 2));
+        // camera looks along +z, so a normal with negative view-z faces the viewer
+        var nz1 = -p[4] * sy + p[6] * cy, nz2 = p[5] * sx + nz1 * cx;
+        facing[k] = Math.min(1, Math.max(0, 0.5 - nz2 * 2.5)); // soft 0..1
+      }
+      ctx.globalAlpha = 0.16;
+      ctx.strokeStyle = 'rgb(236,204,150)';
+      ctx.lineWidth = Math.max(1, 0.7 * dpr);
+      ctx.beginPath();
+      for (var e = 0; e < edges.length; e += 2) {
+        if (facing[edges[e]] < 0.5 || facing[edges[e + 1]] < 0.5) continue;
+        ctx.moveTo(PX[edges[e]], PY[edges[e]]); ctx.lineTo(PX[edges[e + 1]], PY[edges[e + 1]]);
+      }
+      ctx.stroke();
+      for (k = 0; k < P.length; k++) {
+        var d = depth[k], fc = facing[k], rad = (0.9 + 2.2 * d) * (0.75 + 0.25 * fc) * ps * dpr;
+        ctx.globalAlpha = (0.18 + 0.6 * d) * (0.14 + 0.86 * fc);
+        ctx.drawImage(sprites[P[k][3]], PX[k] - rad, PY[k] - rad, rad * 2, rad * 2);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      drawLabels(cy, sy, cx, sx, S, D);
+      ctx.globalAlpha = 1;
+    }
+
+    // --- Labels around the hat, each tethered to a point on it ---
+    var labels = Array.prototype.map.call(stage.querySelectorAll('.hat-label'), function (el) {
+      var pos = el.getAttribute('data-pos');
+      return {
+        el: el, pill: el.querySelector('.hat-pill'), pos: pos,
+        ring: pos === 'top' ? 'tip' : (pos === 'ul' || pos === 'ur') ? 'dome' : 'seam',
+        color: getComputedStyle(el).getPropertyValue('--c').trim() || '#67e8f9',
+        cx: 0, cy: 0, hover: false, focus: false
+      };
+    });
+    var TIP = [0.02, STALK_BASE + STALK_H + YOFF, 0];
+    function ringPoint(kind, th) {
+      var rr = kind === 'dome' ? 0.52 : R, x = rr * Math.cos(th), z = rr * Math.sin(th);
+      return [x, (kind === 'dome' ? topY(rr, x) : EDGE + droop(x)) + YOFF, z];
+    }
+    function measure() {
+      var cr = canvas.getBoundingClientRect();
+      labels.forEach(function (L) {
+        var r = L.pill.getBoundingClientRect(), x, y;
+        if (L.pos === 'top') { x = r.left + r.width / 2; y = r.bottom; }
+        else if (L.pos === 'ul' || L.pos === 'll') { x = r.right; y = r.top + r.height / 2; }
+        else { x = r.left; y = r.top + r.height / 2; }
+        L.cx = (x - cr.left) * dpr; L.cy = (y - cr.top) * dpr;
+      });
+    }
+    var tmp = [0, 0, 0], best = [0, 0, 0];
+    function project(p, cy, sy, cx, sx, S, D, out) {
+      var x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+      var y2 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx, f = D / (D + z2);
+      out[0] = W / 2 + x1 * S * f; out[1] = H / 2 - y2 * S * f; out[2] = Math.min(1, Math.max(0, (1 - z2) / 2));
+    }
+    function drawLabels(cy, sy, cx, sx, S, D) {
+      var pulse = reduce ? 0.35 : (performance.now() / 1600) % 1;
+      labels.forEach(function (L) {
+        if (L.ring === 'tip') {
+          project(TIP, cy, sy, cx, sx, S, D, best);
+        } else {
+          // Sample the ring at angles fixed in view space (offset by -ay), so the
+          // anchor holds steady while the hat spins under it.
+          var bd = Infinity;
+          for (var k = 0; k < 180; k++) {
+            project(ringPoint(L.ring, k * Math.PI / 90 - ay), cy, sy, cx, sx, S, D, tmp);
+            var dx = tmp[0] - L.cx, dy = tmp[1] - L.cy, dd = dx * dx + dy * dy;
+            if (dd < bd) { bd = dd; best[0] = tmp[0]; best[1] = tmp[1]; best[2] = tmp[2]; }
+          }
+        }
+        var hot = L.hover || L.focus || L.el.classList.contains('open');
+        var alpha = (hot ? 1 : 0.6) * (0.5 + 0.5 * best[2]);
+        ctx.strokeStyle = ctx.fillStyle = L.color;
+        ctx.lineWidth = (hot ? 1.8 : 1.1) * dpr;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(L.cx, L.cy);
+        if (L.pos === 'top') ctx.lineTo(best[0], best[1]);
+        else ctx.quadraticCurveTo(best[0], L.cy, best[0], best[1]);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(L.cx, L.cy, 2 * dpr, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = Math.min(1, alpha + 0.25);
+        ctx.beginPath(); ctx.arc(best[0], best[1], (hot ? 4 : 3) * dpr, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = (1 - pulse) * 0.7 * alpha;
+        ctx.lineWidth = 1 * dpr;
+        ctx.beginPath(); ctx.arc(best[0], best[1], (4 + pulse * 11) * dpr, 0, 6.2832); ctx.stroke();
+      });
+    }
+    function closeAll(except) {
+      labels.forEach(function (L) {
+        if (L !== except) { L.el.classList.remove('open'); L.pill.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+    labels.forEach(function (L) {
+      L.el.addEventListener('mouseenter', function () { L.hover = true; if (reduce) draw(); });
+      L.el.addEventListener('mouseleave', function () { L.hover = false; if (reduce) draw(); });
+      L.el.addEventListener('focusin', function () { L.focus = true; if (reduce) draw(); });
+      L.el.addEventListener('focusout', function () { L.focus = false; if (reduce) draw(); });
+      L.pill.addEventListener('click', function () {
+        var open = !L.el.classList.contains('open');
+        closeAll(L);
+        L.el.classList.toggle('open', open);
+        L.pill.setAttribute('aria-expanded', String(open));
+        if (reduce) draw();
+      });
+    });
+    document.addEventListener('click', function (ev) { if (!ev.target.closest || !ev.target.closest('.hat-label')) { closeAll(null); if (reduce) draw(); } });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { closeAll(null); if (reduce) draw(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); if (reduce) draw(); });
+
+    // Drag to spin
+    var dragging = false, lx = 0, ly = 0, lt = 0;
+    stage.addEventListener('pointerdown', function (ev) {
+      if (ev.target.closest && ev.target.closest('.hat-label')) return; // labels are clickable, not draggable
+      dragging = true; lx = ev.clientX; ly = ev.clientY; lt = lastTouch = performance.now();
+      stage.classList.add('dragging');
+      try { stage.setPointerCapture(ev.pointerId); } catch (err) {}
+    });
+    stage.addEventListener('pointermove', function (ev) {
+      if (!dragging) return;
+      var now = performance.now(), dt = Math.max(16, now - lt) / 1000;
+      var ddx = (ev.clientX - lx) * 0.01, ddy = (ev.clientY - ly) * 0.01;
+      ay += ddx; ax -= ddy; vy = ddx / dt; vx = -ddy / dt;
+      lx = ev.clientX; ly = ev.clientY; lt = now; lastTouch = now;
+      if (reduce) draw();
+    });
+    function endDrag() { dragging = false; stage.classList.remove('dragging'); }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    var visible = true, running = false, last = 0;
+    function loop(now) {
+      if (!visible) { running = false; return; }
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (!dragging) {
+        // ease a fling back to the idle horizontal spin; vertical motion dies out
+        var k = Math.min(1, dt * 1.6);
+        vy += (SPIN_Y - vy) * k; vx -= vx * k;
+        ay += vy * dt; ax += vx * dt;
+        // a while after the user lets go, settle back to the resting tilt
+        // (via the nearest full turn, so it never spins back the long way)
+        if (now - lastTouch > 1200) {
+          var target = TILT + 2 * Math.PI * Math.round((ax - TILT) / (2 * Math.PI));
+          ax += (target - ax) * Math.min(1, dt * 1.5);
+        }
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+    function start() { if (!running && !reduce) { running = true; last = 0; requestAnimationFrame(loop); } }
+
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
+    resize();
+    if (reduce) { draw(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; if (visible) start(); }).observe(stage);
+    }
+    start();
+  })();
+
   // Access form
   var form = document.getElementById('accessForm');
   var result = document.getElementById('result');
@@ -759,15 +1057,15 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     if (pozdrav.indexOf('kurva') !== -1 && pozdrav.indexOf('gut') !== -1) {
       msg = 'Kurva, hoši, gutntag! Pozdrav odpovídá firemnímu standardu. ' + jmeno + ', vaše žádost postupuje do Prstence 2 (slivovice).';
     } else if (pozdrav.indexOf('kurva') !== -1) {
-      msg = 'Bohumile, Bohumile, kurva se neříká! Žádost přijata, ale dr. Strážný si vás pozve na slovíčko k bazénu.';
+      msg = 'Bohumile, Bohumile, kurva se neříká! Žádost přijata, ale dr. Strážný si vás pozve na slovíčko.';
     } else if (!otec) {
       bad = true;
-      msg = 'JUDr. Ulrich zjistil, že váš otec nebyl tak úplně váš otec. Dědictví propadá. Zkuste počkat na dopis z Argentiny.';
+      msg = 'JUDr. Ulrich zjistil, že váš otec nebyl tak úplně váš otec. Dědictví propadá. „Tos mi neměl dělat! Deset dní sa nemodlím!“';
     } else if (inv === 'strecha') {
       bad = true;
       msg = 'Oprava střechy? Tohle systém nepodporuje. Doporučujeme bazén.';
     } else {
-      msg = 'Žádost přijata. ' + jmeno + ', JUDr. Ulrich se ozve o půlnoci u kolotoče. Do té doby se netvařte jak na pohřbu, jsou to narozeniny!';
+      msg = 'Žádost přijata. ' + jmeno + ', JUDr. Ulrich se ozve. Do té doby se netvařte jak na pohřbu, jsou to narozeniny!';
     }
     result.textContent = msg;
     result.classList.toggle('bad', bad);
@@ -776,7 +1074,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
 
   // Legal modals
   var texts = {
-    podminky: ['Podmínky', 'Používáním této stránky souhlasíte, že místo opravy střechy postavíte bazén. Kolotoč je určen výhradně dětem, pokud zrovna nejde o půlnoc. Kouřit smí jen komín.'],
+    podminky: ['Podmínky', 'Používáním této stránky souhlasíte, že každý přípitek zakončíte slovy „Na zdraví všech kozenek!“ Za obsah odpovídá ten, kdo platí rundu.'],
     soukromi: ['Ochrana soukromí', 'Nesbíráme žádná data. Všechno, co o vás potřebujeme vědět, už stejně ví listonoš Košťál.'],
     prohlaseni: ['Prohlášení', 'Tato stránka je parodie inspirovaná filmem Dědictví aneb Kurvahošigutntag (1992). Bohuš Interplanetary neexistuje a nesouvisí s žádnou skutečnou firmou ani osobou. Nejde o právní radu. Před každým rozhodnutím se poraďte s tetou.']
   };
