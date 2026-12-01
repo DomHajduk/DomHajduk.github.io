@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bohuš Interplanetary | Strukturovaná inteligence pro restituce a hospodu</title>
+<meta name="description" content="Parodie. Strukturovaná dědická infrastruktura propojující cihelny, bazény, kolotoče a kozy napříč Sluneční soustavou.">
+<meta property="og:title" content="Bohuš Interplanetary | Strukturovaná inteligence pro restituce a hospodu">
+<meta property="og:description" content="Parodie. Každá cihla propojena. Každá koruna dohledatelná. Každé rozhodnutí podložené slivovicí.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#0a0f1c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%23c2683f'/%3E%3Cellipse cx='32' cy='32' rx='29' ry='9' fill='none' stroke='%2367e8f9' stroke-width='4' transform='rotate(-20 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --bg: #0a0f1c;
+  --bg-2: #0e1526;
+  --panel: #111a2e;
+  --panel-2: #16203a;
+  --line: rgba(148, 170, 220, 0.14);
+  --line-2: rgba(148, 170, 220, 0.26);
+  --text: #e8edf7;
+  --muted: #94a3bf;
+  --faint: #64748f;
+  --accent: #67e8f9;
+  --accent-2: #818cf8;
+  --brick: #c2683f;
+  --gold: #f5c66b;
+  --radius: 14px;
+  --max: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+
+/* --- Starfield --- */
+.stars {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 64%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 44%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 86%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 78%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 32%, #fff4 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 82%, #fff6 50%, transparent 51%),
+    radial-gradient(900px 600px at 80% -10%, rgba(129,140,248,0.14), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(103,232,249,0.08), transparent 60%),
+    var(--bg);
+  background-size: 420px 420px, 380px 380px, 520px 520px, 300px 300px, 460px 460px, 350px 350px, 270px 270px, 610px 610px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* --- Parody ribbon --- */
+.ribbon {
+  background: linear-gradient(90deg, #3b2412, #4a2a14 50%, #3b2412);
+  color: #ffd9b3;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px var(--gutter);
+  padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid rgba(194,104,63,0.5);
+}
+.ribbon strong { color: #fff; }
+
+/* --- Nav --- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10,15,28,0.72);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.01em; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand .name { font-size: 17px; line-height: 1.1; }
+.brand .name small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--accent); text-transform: uppercase; }
+.nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--muted); }
+.nav ul a:hover { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 600; font-size: 14.5px;
+  padding: 11px 20px; border-radius: 999px; cursor: pointer;
+  border: 1px solid transparent; transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101e; }
+.btn-ghost { border-color: var(--line-2); color: var(--text); background: rgba(255,255,255,0.02); }
+.btn-ghost:hover { border-color: var(--accent); }
+.menu-toggle { display: none; background: none; border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+
+/* --- Type --- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(38px, 6.4vw, 76px); font-weight: 800; }
+h2 { font-size: clamp(28px, 4vw, 46px); font-weight: 700; }
+h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+.grad { background: linear-gradient(120deg, var(--accent) 10%, var(--accent-2) 60%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 720px; }
+.muted { color: var(--muted); }
+.fine { font-size: 13px; color: var(--faint); }
+
+section { padding-block: clamp(70px, 10vw, 130px); position: relative; }
+.section-head { max-width: 780px; margin-bottom: 52px; }
+.section-head h2 { margin-top: 16px; }
+.section-head p { margin-top: 18px; }
+.divider { border-top: 1px solid var(--line); }
+
+/* --- Hero --- */
+.hero { padding-top: clamp(70px, 11vw, 140px); padding-bottom: clamp(60px, 8vw, 100px); }
+.hero h1 { margin-top: 22px; max-width: 980px; }
+.hero h1 span { display: block; }
+.hero .lead { margin-top: 28px; }
+.hero .tagline { margin-top: 22px; font-size: 17px; color: var(--text); max-width: 640px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.hero .fine { margin-top: 18px; }
+.orbit {
+  position: absolute; right: max(-160px, calc(50% - 760px)); top: 40px; width: 560px; height: 560px; z-index: -1; opacity: 0.55;
+}
+.ticker {
+  margin-top: 70px; display: flex; flex-wrap: wrap; gap: 10px 26px;
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+.ticker b { color: var(--muted); font-weight: 600; }
+
+/* --- Cards & grids --- */
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.card {
+  background: linear-gradient(180deg, rgba(22,32,58,0.75), rgba(17,26,46,0.6));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.card h3 + p, .card .k + h3 { margin-top: 10px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card p + p { margin-top: 10px; }
+.k { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.k.brick { color: var(--brick); }
+.k.gold { color: var(--gold); }
+
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+.big-quote { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+
+/* fragmentation list */
+.frag { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.frag li {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  border: 1px dashed var(--line-2); border-radius: 12px; padding: 14px 18px; font-size: 15px;
+}
+.frag li span:last-child { color: var(--faint); font-size: 13px; text-align: right; }
+.frag li:nth-child(2) { transform: translateX(18px) rotate(0.6deg); }
+.frag li:nth-child(3) { transform: translateX(-8px) rotate(-0.8deg); }
+.frag li:nth-child(4) { transform: translateX(26px) rotate(0.4deg); }
+.frag li:nth-child(5) { transform: translateX(4px) rotate(-1.2deg); }
+.frag li:nth-child(6) { transform: translateX(34px) rotate(1.4deg); opacity: .7; }
+
+/* journey A-Z */
+.journey { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; margin-top: 10px; }
+.step { position: relative; padding: 22px 18px 0 0; }
+.step::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: .5; }
+.step::after { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.step:last-child::before { background: linear-gradient(90deg, var(--accent-2), transparent); }
+.step .k { display: block; margin-top: 6px; }
+.step h3 { font-size: 16px; margin-top: 6px; }
+.step p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+/* lenses */
+.lens { position: relative; overflow: hidden; }
+.lens .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(103,232,249,0.08); border: 1px solid rgba(103,232,249,0.25); font-size: 20px; margin-bottom: 18px; }
+.lens .who { margin-top: 16px; font-size: 13px; color: var(--faint); }
+.lens.proven { border-color: rgba(103,232,249,0.4); }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(103,232,249,0.12); color: var(--accent); margin-left: 8px; vertical-align: middle; }
+
+/* OS */
+.os {
+  border: 1px solid var(--line-2); border-radius: 22px; padding: clamp(20px, 3vw, 36px);
+  background: radial-gradient(600px 300px at 50% 0%, rgba(129,140,248,0.12), transparent 70%), rgba(14,21,38,0.7);
+}
+.os-top { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.os-core { text-align: center; margin: 18px 0; padding: 22px; border-radius: 16px; border: 1px solid rgba(245,198,107,0.35); background: rgba(245,198,107,0.05); }
+.os-core h3 { font-size: 22px; }
+.os-core p { margin: 8px auto 0; max-width: 620px; color: var(--muted); font-size: 15px; }
+.module { text-align: left; }
+.module h3 { font-size: 17px; letter-spacing: 0.08em; }
+.module p { font-size: 14px; }
+.rings { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ring { font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.ring b { color: var(--text); }
+
+/* glass box diagram */
+.diagram-box { border: 1px solid var(--line-2); border-radius: 18px; background: rgba(14,21,38,0.8); overflow: hidden; }
+.diagram-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.diagram-head .dots { display: flex; gap: 6px; align-items: center; }
+.diagram-head .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); display: block; }
+.diagram-scroll { overflow-x: auto; }
+.diagram-scroll svg { display: block; min-width: 560px; width: 100%; height: auto; }
+.diagram-foot { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--faint); }
+.node-label { font: 600 13px Inter, system-ui, sans-serif; fill: var(--text); }
+.node-sub { font: 500 10.5px Inter, system-ui, sans-serif; fill: var(--muted); }
+.edge { stroke: rgba(103,232,249,0.35); stroke-width: 1.4; fill: none; }
+.edge.warn { stroke: rgba(245,110,90,0.7); stroke-dasharray: 5 5; }
+.edge.gold { stroke: rgba(245,198,107,0.65); }
+
+/* testimonials */
+.quote-card { display: flex; flex-direction: column; gap: 14px; }
+.quote-card .who { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+.quote-card .note { border-top: 1px solid var(--line); padding-top: 14px; font-size: 12.5px; color: var(--faint); font-style: italic; }
+
+/* explore */
+.entry { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; transition: border-color .2s ease, transform .2s ease; }
+.entry:hover { border-color: rgba(103,232,249,0.45); transform: translateY(-3px); }
+.entry .arrow { margin-top: 24px; color: var(--accent); font-weight: 600; font-size: 14px; }
+
+/* statement */
+.statement { text-align: center; }
+.statement h2 { font-size: clamp(32px, 5.4vw, 64px); max-width: 980px; margin: 0 auto; }
+.statement p { margin: 26px auto 0; max-width: 720px; }
+
+/* form */
+.form-card { max-width: 760px; margin: 0 auto; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+label { display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+label.full { grid-column: 1 / -1; }
+input, select, textarea {
+  font: inherit; font-size: 15px; color: var(--text);
+  background: rgba(10,15,28,0.8); border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(103,232,249,0.15); }
+.check { display: flex; gap: 10px; align-items: flex-start; grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+.check input { width: 18px; height: 18px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.result {
+  grid-column: 1 / -1; border-radius: 12px; padding: 16px 18px; font-size: 15px;
+  background: rgba(103,232,249,0.07); border: 1px solid rgba(103,232,249,0.3);
+}
+.result.bad { background: rgba(245,110,90,0.08); border-color: rgba(245,110,90,0.4); }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+.foot h4 { margin: 0 0 14px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
+.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 14.5px; color: var(--muted); }
+.foot ul a:hover { color: var(--text); }
+.legal { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
+.parody-note { margin-top: 18px; font-size: 12.5px; color: var(--faint); max-width: 820px; }
+
+/* modal */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(4,7,14,0.75); z-index: 50; display: grid; place-items: center; padding: var(--gutter); }
+.modal { max-width: 560px; width: 100%; }
+.modal h3 { font-size: 22px; }
+.modal p { margin-top: 12px; }
+.modal .btn { margin-top: 22px; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* --- Responsive --- */
+@media (max-width: 1020px) {
+  .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 30px; }
+  .nav ul { gap: 18px; }
+}
+@media (max-width: 860px) {
+  .nav ul, .nav .btn-primary { display: none; }
+  .menu-toggle { display: inline-block; }
+  .nav.open ul {
+    display: grid; position: absolute; top: 68px; left: 0; right: 0; gap: 0;
+    background: rgba(10,15,28,0.97); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 18px;
+  }
+  .nav.open ul a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .split, .os-top, .g2, .g3 { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
+  .foot > div:first-child { grid-column: 1 / -1; }
+  .orbit { opacity: 0.25; right: -260px; }
+}
+@media (max-width: 560px) {
+  .g4, .g5 { grid-template-columns: 1fr; }
+  .journey { grid-template-columns: 1fr 1fr; }
+  form { grid-template-columns: 1fr; }
+  .frag li { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .frag li span:last-child { text-align: left; }
+  .frag li:nth-child(n) { transform: none; }
+  .brand .name small { letter-spacing: .14em; }
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="ribbon"><strong>Parodie.</strong> Bohuš Interplanetary není skutečná firma. Je to vtip na motivy filmu Věry Chytilové <em>Dědictví aneb Kurvahošigutntag</em> (1992).</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bohuš Interplanetary, domů">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a5c"/><stop offset="1" stop-color="#8f3f1f"/></linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="15" fill="url(#pl)"/>
+        <path d="M20 27h24M18 33h28M20 39h24M27 21v6M37 21v6M32 27v6M24 33v6M40 33v6M32 39v5" stroke="#5a2410" stroke-width="1.3" opacity=".7"/>
+        <ellipse cx="32" cy="32" rx="29" ry="8.5" fill="none" stroke="#67e8f9" stroke-width="2.6" transform="rotate(-18 32 32)"/>
+      </svg>
+      <span class="name">Bohuš<small>Interplanetary</small></span>
+    </a>
+    <nav aria-label="Hlavní navigace">
+      <ul>
+        <li><a href="#system">Systém</a></li>
+        <li><a href="#prace">Práce</a></li>
+        <li><a href="#stopa">Stopa</a></li>
+        <li><a href="#zaklady">Základy</a></li>
+        <li><a href="#reseni">Řešení</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#pristup">Požádat o přístup</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="orbit" viewBox="0 0 560 560" aria-hidden="true">
+    <circle cx="280" cy="280" r="270" fill="none" stroke="rgba(148,170,220,.14)"/>
+    <circle cx="280" cy="280" r="200" fill="none" stroke="rgba(148,170,220,.12)" stroke-dasharray="3 7"/>
+    <circle cx="280" cy="280" r="130" fill="none" stroke="rgba(103,232,249,.18)"/>
+    <circle cx="280" cy="280" r="46" fill="#c2683f" opacity=".85"/>
+    <circle cx="550" cy="280" r="9" fill="#67e8f9"/>
+    <circle cx="139" cy="139" r="7" fill="#818cf8"/>
+    <circle cx="410" cy="410" r="11" fill="#f5c66b"/>
+    <circle cx="200" cy="470" r="5" fill="#94a3bf"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Strukturovaná inteligence pro restituce a hospodu</span>
+    <h1>
+      <span>Roztříštěné cihly.</span>
+      <span class="grad">Sjednocené dědictví.</span>
+      <span>Neobhajitelná rozhodnutí.</span>
+    </h1>
+    <p class="lead">Deterministický systém pro komplexní dědickou práci napříč Sluneční soustavou: restituční, hospodskou, kolotočovou a bazénovou.</p>
+    <p class="tagline">Každá cihla propojena. Každá koruna dohledatelná.<br>Každé rozhodnutí podložené slivovicí.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#pristup">Požádat o přístup k dědictví</a>
+      <a class="btn btn-ghost" href="#system">Prozkoumat platformu</a>
+    </div>
+    <p class="fine">Přístup udělujeme pouze ověřeným dědicům. Otcovství ověřuje JUDr. Ulrich, zpravidla v nejméně vhodnou chvíli.</p>
+    <div class="ticker" aria-label="Pobočky">
+      <span><b>Olšany</b> · centrála</span>
+      <span><b>Brno</b> · nemovitosti</span>
+      <span><b>Dolní Kounice</b> · cihelna</span>
+      <span><b>Argentina</b> · biologický otec</span>
+      <span><b>Mars</b> · připravujeme</span>
+    </div>
+  </div>
+</section>
+
+<!-- FRAGMENTATION -->
+<section class="divider">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Problém</span>
+      <h2 style="margin-top:16px">Roztříštěnost vytváří kocovinu.</h2>
+      <p class="lead" style="margin-top:20px">Složité dědictví nikdy neleží na jednom místě. Cihelna je v Kounicích, domy v Brně, koza na zahradě a biologický otec v Argentině. Kamarádi jsou v hospodě a teta zase honí prase. Při každém předání se ztrácí kontext, a obvykle i peněženka.</p>
+      <p class="muted" style="margin-top:16px">Když se dědictví roztříští, instituce tráví víc času rekonstrukcí včerejšího večera než jednáním.</p>
+      <p style="margin-top:16px">Bohuš Interplanetary drží záležitost pohromadě a zachovává vztahy mezi listinou, chronologií, stranami, kozami, panáky, závazky a bazénem.</p>
+    </div>
+    <ul class="frag reveal" aria-label="Kde všude dědictví leží">
+      <li><span>Cihelna</span><span>Dolní Kounice · zájem Japonců</span></li>
+      <li><span>Domy v centru Brna</span><span>hajzl na chodbě</span></li>
+      <li><span>Hotel</span><span>místo opravy chalupy</span></li>
+      <li><span>Bazén</span><span>místo opravy chalupy, podruhé</span></li>
+      <li><span>Koza Lízinka</span><span>na věčnú památku</span></li>
+      <li><span>Otec</span><span>stav: nejasný</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- A TO Z -->
+<section class="divider" id="prace">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Celé dědictví</span>
+      <h2>Od Olšan po Argentinu.<br>Bez ztráty dědictví.</h2>
+      <p class="lead">Bohuš Interplanetary udržuje strukturovaný model celé záležitosti, od původní restituční listiny přes chronologii, strany, kozy, panáky a analýzu až po finální bazén.</p>
+    </div>
+    <div class="journey reveal">
+      <div class="step"><span class="k">01 · Listina</span><h3>Příjezd JUDr. Ulricha</h3><p>Restituce, hotel, domy, cihelna.</p></div>
+      <div class="step"><span class="k">02 · Strany</span><h3>Hospoda</h3><p>Všichni jsou najednou kamarádi.</p></div>
+      <div class="step"><span class="k">03 · Investice</span><h3>Bazén</h3><p>Chalupa počká. Bazén ne.</p></div>
+      <div class="step"><span class="k">04 · Infrastruktura</span><h3>Kolotoč</h3><p>Pro děti, výhradně pro děti.</p></div>
+      <div class="step"><span class="k">05 · Audit</span><h3>Test otcovství</h3><p>Výsledek: nepříznivý.</p></div>
+      <div class="step"><span class="k">06 · Výstup</span><h3>Argentina</h3><p>10 milionů dolarů. Kúpíme všecky.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LENSES -->
+<section class="divider" id="reseni">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Jeden záznam · více optik</span>
+      <h2>Jedno deterministické dědictví.<br>Více profesních optik.</h2>
+      <p class="lead">Bohuš Interplanetary skládá složitý zdrojový materiál do jednoho propojeného modelu cihel, aktérů, událostí, závazků, koz a rozhodnutí. Tentýž model lze číst optikou právníka, tety, listonoše nebo anděla, a to bez duplikace záznamu a bez ztráty střízlivosti.</p>
+    </div>
+    <div class="grid g4">
+      <article class="card lens proven reveal">
+        <div class="icon" aria-hidden="true">⚖️</div>
+        <span class="k">Právní optika <span class="badge">Ověřeno</span></span>
+        <h3 style="margin-top:8px">Tentýž záznam, čtený pro dědické řízení.</h3>
+        <p style="margin-top:10px">Kdo komu co dluží, co je ve sporu, co listina podporuje a čí syn kdo vlastně je.</p>
+        <p class="who">Vede: JUDr. Ulrich</p>
+      </article>
+      <article class="card lens reveal">
+        <div class="icon" aria-hidden="true">🥞</div>
+        <span class="k">Dohledová optika</span>
+        <h3 style="margin-top:8px">Tentýž záznam, čtený pro odpovědnost.</h3>
+        <p style="margin-top:10px">Kdo rozhodl o bazénu, z jaké pravomoci a proč je střecha pořád děravá. Každý závěr podložený lívanci.</p>
+        <p class="who">Vede: teta</p>
+      </article>
+      <article class="card lens reveal">
+        <div class="icon" aria-hidden="true">✉️</div>
+        <span class="k">Poradenská optika</span>
+        <h3 style="margin-top:8px">Tentýž záznam, čtený pro rozhodnutí, které přijde.</h3>
+        <p style="margin-top:10px">Varianty poměřené proti stejnému faktickému základu, aby doporučení stálo na listině, a ne na tom, co se kde vypráví.</p>
+        <p class="who">Vede: listonoš Košťál</p>
+      </article>
+      <article class="card lens reveal">
+        <div class="icon" aria-hidden="true">🪽</div>
+        <span class="k">Vyšetřovací optika</span>
+        <h3 style="margin-top:8px">Tentýž záznam, čtený pro to, co se stalo.</h3>
+        <p style="margin-top:10px">Každé tvrzení svázané se zdrojem, každá sekvence událostí v pořadí, každý biologický otec dohledatelný až do Argentiny.</p>
+        <p class="who">Vede: dr. Strážný (u bazénu, v noci)</p>
+      </article>
+    </div>
+    <p class="fine reveal" style="margin-top:22px">Před každým rozhodnutím, podáním nebo nákupem kolotoče je vyžadována lidská kontrola. Právní optika je ověřená v praxi. Ostatní čtou tentýž model; neduplikují ho, jen o něm vyprávějí v hospodě.</p>
+  </div>
+</section>
+
+<!-- OS -->
+<section class="divider" id="system">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Architektura</span>
+      <h2>Jeden operační systém.<br>Jedna propojená cihelna.</h2>
+      <p class="lead">Bohuš Interplanetary je řízený operační systém s jedním propojeným modelem dědictví uprostřed a specializovanými vrstvami, které pracují nad tímto modelem, ne nad rozházenými účtenkami.</p>
+    </div>
+
+    <div class="split reveal" style="margin-bottom:56px">
+      <p class="big-quote">Mozek je teta.<br><span class="grad">AI je huba.</span></p>
+      <p class="muted">Důkazy, původ, pravidla, stav a schválení patří systému. AI vysvětluje, uvažuje a přípitky formuluje uvnitř řízené struktury. Podkladovou pravdu nevymýšlí. Na rozdíl od Bohuše v hospodě.</p>
+    </div>
+
+    <div class="os reveal">
+      <div class="os-top">
+        <div class="card">
+          <span class="k">Bohuš OS</span>
+          <h3 style="margin-top:8px">Řídí životní cyklus dědictví</h3>
+          <p style="margin-top:10px">Orchestrace pracovních toků, žádosti o informace, ověřovací smyčky, schválení, stavy připravenosti a auditní stopy. Každá schopnost operuje uvnitř deklarovaných hranic, nejčastěji uvnitř hospody.</p>
+        </div>
+        <div class="card">
+          <span class="k gold">Teta</span>
+          <h3 style="margin-top:8px">Udržuje propojený model chalupy</h3>
+          <p style="margin-top:10px">Listiny, strany, chronologie, závazky, důkazy, prasata a výstupy, držené jako jedna struktura místo rozházení po stodole.</p>
+        </div>
+      </div>
+
+      <div class="os-core">
+        <span class="k gold">Jádro</span>
+        <h3 style="margin-top:6px">Architektura dědické inteligence</h3>
+        <p>Bohuš OS mění složité restituční listiny v propojený model dědictví, který spojuje chronologii, strany, závazky, kozy a výstupy do jedné dohledatelné struktury.</p>
+      </div>
+
+      <div class="grid g5">
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">LÍZINKA</h3><p style="margin-top:8px">Čte, indexuje a organizuje celý dvůr. Sežere i to, co indexovat neměla.</p></div>
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">KOŠŤÁL</h3><p style="margin-top:8px">Propojuje strany, události, drby a závazky. Doručí všechno, nejdřív to ale přečte.</p></div>
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">ULRICH</h3><p style="margin-top:8px">Odhaluje riziko, konflikt, důkazní mezery a nepodložené otcovství.</p></div>
+        <div class="card module"><span class="k brick">Modul</span><h3 style="margin-top:6px">CIHELNA</h3><p style="margin-top:8px">Produkuje přezkoumatelné cihly ukotvené v podkladové hlíně. Japoncům se neprodává.</p></div>
+        <div class="card module"><span class="k">Modul</span><h3 style="margin-top:6px">STRÁŽNÝ</h3><p style="margin-top:8px">Kontroluje tvrzení, citace a slovník před podpisem. „Bohumile, kurva se neříká!“</p></div>
+      </div>
+
+      <div class="rings" aria-label="Úrovně přístupu">
+        <span class="ring"><b>Prstenec 0</b> · sifon</span>
+        <span class="ring"><b>Prstenec 1</b> · pivo</span>
+        <span class="ring"><b>Prstenec 2</b> · slivovice</span>
+        <span class="ring"><b>Prstenec 3</b> · noční podnik</span>
+        <span class="ring"><b>Prstenec 4</b> · kolotoč o půlnoci</span>
+      </div>
+      <p class="fine" style="margin-top:14px">Schopnosti se uvolňují podle prstenců, ne všechny najednou. Co organizace smí, určuje počet panáků, a jeho navýšení je záměrný, přezkoumaný akt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GLASS BOX -->
+<section class="divider">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Od listiny k řízenému pochopení</span>
+      <h2 style="margin-top:16px">Žádná černá skříňka.<br><span class="grad">Dva sifony.</span></h2>
+      <p class="lead" style="margin-top:20px">Jeden propojený model, postavený z jediné restituční listiny. Průhledný jako sifon, který si Bohuš objednal v nočním podniku, a nic k tomu.</p>
+      <p class="fine" style="margin-top:18px">Předvedeno na vzorovém dědictví. Přístup se uděluje po jednotlivých kozách, po přezkoumání.</p>
+    </div>
+    <figure class="diagram-box reveal" style="margin:0">
+      <div class="diagram-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Syntetický vzorový spis · 250 stran restituce</span></div>
+      <div class="diagram-scroll">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Diagram: Bohuš uprostřed, napojený na cihelnu, domy v Brně, hotel, bazén, kozu Lízinku a tetu; přerušená červená čára k otci, zlatá čára do Argentiny.">
+          <path class="edge" d="M300 190 L120 80"/>
+          <path class="edge" d="M300 190 L300 50"/>
+          <path class="edge" d="M300 190 L480 80"/>
+          <path class="edge" d="M300 190 L110 300"/>
+          <path class="edge" d="M300 190 L300 330"/>
+          <path class="edge warn" d="M300 190 L500 220"/>
+          <path class="edge gold" d="M300 190 C 420 300, 480 320, 520 335"/>
+          <path class="edge" d="M120 80 L300 50"/>
+          <path class="edge" d="M110 300 L300 330"/>
+
+          <g><circle cx="300" cy="190" r="40" fill="rgba(245,198,107,.12)" stroke="#f5c66b"/><text class="node-label" x="300" y="188" text-anchor="middle">Bohuš</text><text class="node-sub" x="300" y="204" text-anchor="middle">dědic (?)</text></g>
+          <g><circle cx="120" cy="80" r="26" fill="rgba(194,104,63,.18)" stroke="#c2683f"/><text class="node-label" x="120" y="124" text-anchor="middle">Cihelna</text><text class="node-sub" x="120" y="138" text-anchor="middle">Dolní Kounice</text></g>
+          <g><circle cx="300" cy="50" r="22" fill="rgba(103,232,249,.1)" stroke="#67e8f9"/><text class="node-label" x="345" y="46">Domy v Brně</text><text class="node-sub" x="345" y="60">hajzl na chodbě</text></g>
+          <g><circle cx="480" cy="80" r="22" fill="rgba(103,232,249,.1)" stroke="#67e8f9"/><text class="node-label" x="480" y="122" text-anchor="middle">Hotel</text></g>
+          <g><circle cx="110" cy="300" r="22" fill="rgba(129,140,248,.14)" stroke="#818cf8"/><text class="node-label" x="110" y="342" text-anchor="middle">Bazén</text><text class="node-sub" x="110" y="356" text-anchor="middle">místo střechy</text></g>
+          <g><circle cx="300" cy="330" r="20" fill="rgba(129,140,248,.14)" stroke="#818cf8"/><text class="node-label" x="300" y="370" text-anchor="middle">Lízinka</text></g>
+          <g><circle cx="500" cy="220" r="18" fill="rgba(245,110,90,.12)" stroke="#f56e5a"/><text class="node-label" x="500" y="196" text-anchor="middle">„Otec“</text><text class="node-sub" x="526" y="226">nesedí</text></g>
+          <g><circle cx="520" cy="335" r="16" fill="rgba(245,198,107,.16)" stroke="#f5c66b"/><text class="node-label" x="520" y="370" text-anchor="middle">Argentina</text><text class="node-sub" x="545" y="340">10 mil. USD</text></g>
+        </svg>
+      </div>
+      <figcaption class="diagram-foot">Před podáním nebo vypitím vyžadována lidská kontrola.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PROVEN -->
+<section class="divider" id="stopa">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Důkazy</span>
+      <h2>Ověřeno v hospodě.<br>Navrženo pro institucionální rozhodnutí.</h2>
+      <p class="lead">Architektura vznikla v náročném dědickém řízení, kde dohledatelnost a procesní kázeň nejsou volitelné, pokud zrovna nejsou. Profesionálové ji posoudili vedle systémů, které už používají, tedy vedle tužky a pivního tácku.</p>
+    </div>
+    <div class="grid g2">
+      <article class="card quote-card reveal">
+        <span class="k">Odborné posouzení</span>
+        <h3>Funkcionalita nad rámec dosavadních systémů.</h3>
+        <span class="who">Vrchní z předzahrádky · anonymně na vlastní žádost</span>
+        <p>Hodnotitel, který pracoval s jinými systémy pro správu majetku, identifikoval v Bohuš Interplanetary funkci, se kterou se dosud nesetkal: když Japonci projeví seriózní zájem o cihelnu, systém se zeptá, proč by kupovali cihelnu, když jim může prodat cihly.</p>
+        <p>Hodnocení také zmínilo, že jiné systémy vyžadují víc ruční práce, zatímco Bohuš Interplanetary objedná dva sifony a nic k tomu.</p>
+        <p class="note">Parafrázováno z profesní zpětné vazby a uvedeno jako parafráze, nikoli citace. Totožnost a podnik zadrženy na žádost tety.</p>
+      </article>
+      <article class="card quote-card reveal">
+        <span class="k">Odborné pozorování</span>
+        <h3>„Od Olšan po Argentinu.“</h3>
+        <span class="who">Listonoš · jméno zadrženo, ale všichni ví</span>
+        <p>Systém byl popsán jako integrovaná cesta dědictvím od A do Z, takže uživatel nemusí skládat celý obraz z oddělených hospod, nočních podniků a kolotočů.</p>
+        <p>Nejde jen o automatizaci. Systém drží dědictví pohromadě jako propojený celek, včetně vztahů mezi listinou, chronologií, stranami, kozami a výslednou opicí.</p>
+        <p class="note">„Kdybych byl tak mladý, jak su svobodný, tož to su puberťák“ je vlastní výrok hodnotitele. Popis toho, co systém udržuje, je náš. Jméno zadrženo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NOT IN THEORY -->
+<section class="divider">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Od praxe k plánu</span>
+      <h2 style="margin-top:16px">Nenavrženo v teorii.<br>Navrženo v hamace.</h2>
+    </div>
+    <div class="reveal">
+      <p class="big-quote" style="font-size:clamp(19px,2vw,24px)">Složité dědictví by mělo jít proměnit ve strukturovaná, dohledatelná a přezkoumatelná rozhodnutí, aniž by se ztratily podkladové důkazy. Nebo koza.</p>
+      <p class="muted" style="margin-top:18px">Systém vznikl z přímé zkušenosti se složitou restitucí, listinami, procesními požadavky a rozhodováním v hostinci, a poté byl formalizován do znovupoužitelné architektury. Co začalo jako praktická odpověď na jeden lesní dělnický problém, se stalo obecnou architekturou použitelnou daleko za hranicemi okresu Vyškov. A Země.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="divider" id="zaklady">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Prozkoumat platformu</span>
+      <h2>Čtyři vstupní body.</h2>
+      <p class="lead">Systém, práce, stopa a základy. Pátý vstupní bod je hospoda, ale ten je nonstop.</p>
+    </div>
+    <div class="grid g4">
+      <a class="card entry reveal" href="#system"><div><span class="k">01</span><h3 style="margin-top:10px">Systém</h3><p style="margin-top:10px">Strukturované řešení přímo z dědické listiny.</p></div><span class="arrow">Prozkoumat →</span></a>
+      <a class="card entry reveal" href="#prace"><div><span class="k">02</span><h3 style="margin-top:10px">Práce</h3><p style="margin-top:10px">Citovaná, obhajitelná, vylovená z bazénu.</p></div><span class="arrow">Prozkoumat →</span></a>
+      <a class="card entry reveal" href="#stopa"><div><span class="k">03</span><h3 style="margin-top:10px">Stopa</h3><p style="margin-top:10px">Obnovitelná energie z kolotoče. Odpovědnost až na dno sklenice.</p></div><span class="arrow">Prozkoumat →</span></a>
+      <a class="card entry reveal" href="#zaklady"><div><span class="k">04</span><h3 style="margin-top:10px">Základy</h3><p style="margin-top:10px">Rodová linie nejistá od roku 1992. Viz JUDr. Ulrich.</p></div><span class="arrow">Prozkoumat →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="divider statement">
+  <div class="wrap reveal">
+    <span class="eyebrow">Princip</span>
+    <h2 style="margin-top:20px">Propojení je infrastruktura pro rychlejší, <span class="grad">veselejší vesmír.</span></h2>
+    <p class="lead">Bohuš Interplanetary stojí na opačném principu než roztříštěnost: na propojení. Struktura dědictví je pevná a prohlédnutelná, každé volání modelu prochází jedinou řízenou bránou (hospodskými dveřmi) a celý proces lze provozovat i s vypnutou asistencí modelu, tedy na střízlivo. Teoreticky.</p>
+    <p class="muted">Udržte si celý obraz. Zmenšete mezery. Kupte si všecky.</p>
+  </div>
+</section>
+
+<!-- ACCESS FORM -->
+<section class="divider" id="pristup">
+  <div class="wrap">
+    <div class="card form-card reveal">
+      <span class="eyebrow">Přístup</span>
+      <h2 style="margin-top:14px">Požádat o přístup k dědictví</h2>
+      <p class="muted" style="margin-top:14px">Přístup udělujeme pouze ověřeným dědicům. Žádosti posuzuje JUDr. Ulrich osobně, obvykle o půlnoci u kolotoče. Formulář nikam nic neodesílá, jen vyhodnotí vaši šanci.</p>
+      <form id="accessForm" novalidate>
+        <label>Jméno a příjmení
+          <input name="jmeno" autocomplete="off" placeholder="Bohumil Stejskal" required>
+        </label>
+        <label>Vesnice původu
+          <input name="vesnice" autocomplete="off" placeholder="např. Olšany">
+        </label>
+        <label>Typ zděděného majetku
+          <select name="majetek">
+            <option value="cihelna">Cihelna</option>
+            <option value="domy">Domy v centru Brna</option>
+            <option value="hotel">Hotel</option>
+            <option value="koza">Koza</option>
+            <option value="argentina">Neznámý strýc v Argentině</option>
+          </select>
+        </label>
+        <label>Plánovaná první investice
+          <select name="investice">
+            <option value="strecha">Oprava střechy chalupy</option>
+            <option value="bazen">Bazén</option>
+            <option value="kolotoc">Kolotoč (pro děti)</option>
+            <option value="podnik">Noční podnik, celý</option>
+          </select>
+        </label>
+        <label class="full">Jak pozdravíte zahraniční investory?
+          <input name="pozdrav" autocomplete="off" placeholder="…">
+        </label>
+        <label class="check"><input type="checkbox" name="otec"> Prohlašuji, že můj otec je skutečně můj otec, a beru na vědomí, že to JUDr. Ulrich prověří.</label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Odeslat žádost</button>
+          <span class="fine">Odesláním nic neodešlete.</span>
+        </div>
+        <div class="result" id="result" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Bohuš Interplanetary, nahoru">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="15" fill="#c2683f"/><ellipse cx="32" cy="32" rx="29" ry="8.5" fill="none" stroke="#67e8f9" stroke-width="2.6" transform="rotate(-18 32 32)"/></svg>
+          <span class="name">Bohuš<small>Interplanetary</small></span>
+        </a>
+        <p class="muted" style="margin-top:16px;max-width:380px;font-size:14.5px">Strukturované dědické systémy. Nejde o právní radu. Nejde o zastoupení. Nejde ani o skutečnou firmu.</p>
+        <p class="big-quote" style="font-size:20px;margin-top:22px">„Tak. A teď si vás kúpím všecky.“</p>
+      </div>
+      <div>
+        <h4>Platforma</h4>
+        <ul>
+          <li><a href="#system">Systém</a></li>
+          <li><a href="#prace">Práce</a></li>
+          <li><a href="#stopa">Stopa</a></li>
+          <li><a href="#zaklady">Základy</a></li>
+          <li><a href="#reseni">Řešení</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Právní</h4>
+        <ul>
+          <li><a href="#" data-modal="podminky">Podmínky</a></li>
+          <li><a href="#" data-modal="soukromi">Ochrana soukromí</a></li>
+          <li><a href="#" data-modal="prohlaseni">Prohlášení</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 1992–2026 Bohuš Interplanetary s.r.o. (není zapsáno nikde)</span>
+      <span>Sídlo: chalupa, Olšany. Pobočka: hospoda tamtéž.</span>
+    </div>
+    <p class="parody-note">Tato stránka je parodie a fanouškovská pocta filmu <em>Dědictví aneb Kurvahošigutntag</em> (režie Věra Chytilová, scénář Věra Chytilová a Bolek Polívka, 1992). Bohuš Interplanetary neexistuje a stránka nesouvisí s žádnou skutečnou společností ani osobou. Postavy a citáty patří filmu.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="card modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p class="muted" id="modalBody"></p>
+    <button class="btn btn-ghost" id="modalClose" type="button">Zavřít</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Mobile menu
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('ul a').forEach(function (a) {
+    a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+  });
+
+  // Reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Access form
+  var form = document.getElementById('accessForm');
+  var result = document.getElementById('result');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(form);
+    var jmeno = (d.get('jmeno') || '').toString().trim() || 'Bohumile';
+    var pozdrav = (d.get('pozdrav') || '').toString().toLowerCase().replace(/[^a-záčďéěíňóřšťúůýž]/g, '');
+    var otec = d.get('otec') === 'on';
+    var inv = d.get('investice');
+    var msg, bad = false;
+
+    if (pozdrav.indexOf('kurva') !== -1 && pozdrav.indexOf('gut') !== -1) {
+      msg = 'Kurva, hoši, gutntag! Pozdrav odpovídá firemnímu standardu. ' + jmeno + ', vaše žádost postupuje do Prstence 2 (slivovice).';
+    } else if (pozdrav.indexOf('kurva') !== -1) {
+      msg = 'Bohumile, Bohumile, kurva se neříká! Žádost přijata, ale dr. Strážný si vás pozve na slovíčko k bazénu.';
+    } else if (!otec) {
+      bad = true;
+      msg = 'JUDr. Ulrich zjistil, že váš otec nebyl tak úplně váš otec. Dědictví propadá. Zkuste počkat na dopis z Argentiny.';
+    } else if (inv === 'strecha') {
+      bad = true;
+      msg = 'Oprava střechy? Tohle systém nepodporuje. Doporučujeme bazén.';
+    } else {
+      msg = 'Žádost přijata. ' + jmeno + ', JUDr. Ulrich se ozve o půlnoci u kolotoče. Do té doby se netvařte jak na pohřbu, jsou to narozeniny!';
+    }
+    result.textContent = msg;
+    result.classList.toggle('bad', bad);
+    result.hidden = false;
+  });
+
+  // Legal modals
+  var texts = {
+    podminky: ['Podmínky', 'Používáním této stránky souhlasíte, že místo opravy střechy postavíte bazén. Kolotoč je určen výhradně dětem, pokud zrovna nejde o půlnoc. Kouřit smí jen komín.'],
+    soukromi: ['Ochrana soukromí', 'Nesbíráme žádná data. Všechno, co o vás potřebujeme vědět, už stejně ví listonoš Košťál.'],
+    prohlaseni: ['Prohlášení', 'Tato stránka je parodie inspirovaná filmem Dědictví aneb Kurvahošigutntag (1992). Bohuš Interplanetary neexistuje a nesouvisí s žádnou skutečnou firmou ani osobou. Nejde o právní radu. Před každým rozhodnutím se poraďte s tetou.']
+  };
+  var modal = document.getElementById('modal');
+  var lastFocus = null;
+  function close() { modal.hidden = true; if (lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('[data-modal]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var t = texts[a.getAttribute('data-modal')];
+      document.getElementById('modalTitle').textContent = t[0];
+      document.getElementById('modalBody').textContent = t[1];
+      lastFocus = a;
+      modal.hidden = false;
+      document.getElementById('modalClose').focus();
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', close);
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) close(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !modal.hidden) close(); });
+})();
+</script>
+</body>
+</html>
