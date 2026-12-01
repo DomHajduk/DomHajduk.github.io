@@ -130,26 +130,28 @@ section { padding-block: clamp(70px, 10vw, 130px); position: relative; }
 .divider { border-top: 1px solid var(--line); }
 
 /* --- Hero --- */
-.hero { padding-top: clamp(70px, 11vw, 140px); padding-bottom: clamp(60px, 8vw, 100px); }
-.hero h1 { margin-top: 22px; max-width: 980px; }
-.hero h1 span { display: block; }
-.hero .lead { margin-top: 28px; }
-.hero .tagline { margin-top: 22px; font-size: 17px; color: var(--text); max-width: 640px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-.hero .fine { margin-top: 18px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
-.hero h1 { font-size: clamp(38px, 5.6vw, 70px); }
-.hat-stage { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; justify-self: end; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hero { padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(48px, 6vw, 80px); }
+.hero h1 { margin-top: 16px; font-size: clamp(30px, 4.2vw, 56px); }
+.hero h1 > span { display: block; }
+.hero .lead { margin-top: 16px; font-size: clamp(16px, 1.4vw, 18px); max-width: 640px; }
+.hero .tagline { font-size: 17px; color: var(--text); }
+.hero .fine { margin-top: 12px; }
+.hero-copy { max-width: 1100px; margin: 0 auto; text-align: center; }
+.hero-copy h1, .hero-copy .lead { margin-inline: auto; }
+.hat-stage { position: relative; width: 100%; max-width: 1080px; height: clamp(340px, calc(100vh - 410px), 640px); margin: clamp(8px, 1.5vw, 20px) auto 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hero-after { text-align: center; margin-top: 28px; }
+.hero-after .tagline { margin: 0; }
+.hero .ticker { justify-content: center; margin-top: 28px; }
 .hat-stage.dragging { cursor: grabbing; }
-.hat-stage::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(226,186,128,0.16), rgba(129,140,248,0.07) 45%, transparent 70%); filter: blur(12px); pointer-events: none; }
+.hat-stage::before { content: ""; position: absolute; inset: 12% 22%; border-radius: 50%; background: radial-gradient(circle, rgba(226,186,128,0.16), rgba(129,140,248,0.07) 45%, transparent 70%); filter: blur(12px); pointer-events: none; }
 .hat-stage canvas { position: relative; display: block; width: 100%; height: 100%; }
 .hat-label { position: absolute; z-index: 2; }
 .hat-label:hover, .hat-label:focus-within, .hat-label.open { z-index: 6; }
 .hat-label.pos-top { left: 50%; top: 1%; transform: translateX(-50%); }
-.hat-label.pos-ul { left: 0; top: 15%; }
-.hat-label.pos-ur { right: 0; top: 15%; }
-.hat-label.pos-ll { left: 0; bottom: 12%; }
-.hat-label.pos-lr { right: 0; bottom: 12%; }
+.hat-label.pos-ul { left: 7%; top: 18%; }
+.hat-label.pos-ur { right: 7%; top: 18%; }
+.hat-label.pos-ll { left: 7%; bottom: 16%; }
+.hat-label.pos-lr { right: 7%; bottom: 16%; }
 .hat-pill {
   display: flex; align-items: center; gap: 9px; padding: 7px 12px 7px 9px; border-radius: 12px;
   background: rgba(10,15,28,0.8); color: var(--text); font: inherit; text-align: left; cursor: pointer;
@@ -322,8 +324,9 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
   .split, .os-top, .g2, .g3 { grid-template-columns: 1fr; }
   .foot { grid-template-columns: 1fr 1fr; }
   .foot > div:first-child { grid-column: 1 / -1; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hat-stage { order: -1; max-width: 340px; justify-self: center; margin-bottom: -10px; }
+  .hat-stage { height: auto; aspect-ratio: 4 / 3; }
+  .hat-label.pos-ul, .hat-label.pos-ll { left: 0; }
+  .hat-label.pos-ur, .hat-label.pos-lr { right: 0; }
 }
 @media (max-width: 560px) {
   .g4, .g5 { grid-template-columns: 1fr; }
@@ -333,6 +336,8 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
   .frag li span:last-child { text-align: left; }
   .frag li:nth-child(n) { transform: none; }
   .brand .name small { letter-spacing: .14em; }
+  .hat-stage { aspect-ratio: 1 / 1; max-width: 420px; }
+  .hero-copy .eyebrow::before { display: none; }
   .hat-pill { gap: 6px; padding: 5px 9px 5px 6px; border-radius: 10px; }
   .hat-pill i { width: 16px; height: 16px; border-radius: 5px; }
   .hat-pill i::before { width: 5px; height: 5px; }
@@ -383,17 +388,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
     <div class="hero-copy">
     <span class="eyebrow">Strukturovaná inteligence pro restituce a hospodu</span>
     <h1>
-      <span>Roztříštěné cihly.</span>
-      <span class="grad">Sjednocené dědictví.</span>
+      <span>Roztříštěné cihly. <span class="grad">Sjednocené dědictví.</span></span>
       <span>Neobhajitelná rozhodnutí.</span>
     </h1>
     <p class="lead">Deterministický systém pro komplexní dědickou práci napříč Sluneční soustavou: restituční, hospodskou a meziplanetární.</p>
-    <p class="tagline">Každá cihla propojena. Každá koruna dohledatelná.<br>Každé rozhodnutí podložené slivovicí.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#pristup">Požádat o přístup k dědictví</a>
-      <a class="btn btn-ghost" href="#system">Prozkoumat platformu</a>
-    </div>
-    <p class="fine">Přístup udělujeme pouze ověřeným dědicům. Ostatní prosíme, ať ze sebe nedělají křupany.</p>
     </div>
     <div class="hat-stage" id="hatStage">
       <canvas id="hat" aria-label="Rotující 3D model rádiovky složený ze světelných bodů. Táhnutím ji otočíte." role="img"></canvas>
@@ -450,6 +448,10 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
 
       <span class="hat-caption" id="hatCaption">Rádiovková inteligence · táhněte</span>
     </div>
+    </div>
+    <div class="hero-after">
+      <p class="tagline">Každá cihla propojena. Každá koruna dohledatelná.<br>Každé rozhodnutí podložené slivovicí.</p>
+      <p class="fine">Přístup udělujeme pouze ověřeným dědicům. Ostatní prosíme, ať ze sebe nedělají křupany.</p>
     </div>
     <div class="ticker" aria-label="Pobočky">
       <span><b>Olšany</b> · centrála</span>
@@ -874,7 +876,7 @@ footer { border-top: 1px solid var(--line); padding-block: 56px calc(40px + env(
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'lighter';
       var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
-      var S = Math.min(W, H) * 0.37, D = 3.2, ps = S / 160;
+      var S = Math.min(W * 0.34, H * 0.4), D = 3.2, ps = S / 160;
       var depth = new Float32Array(P.length);
       for (var k = 0; k < P.length; k++) {
         var p = P[k];
